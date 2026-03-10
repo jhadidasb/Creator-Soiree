@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Glow Up or Blow Up — Laura Geller Beauty</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Nunito:wght@300;400;600;700;800&display=swap');
+
+  :root {
+    --plum:    #1A0A1E;
+    --deep:    #0F0614;
+    --purple:  #4A1942;
+    --berry:   #8B1A4A;
+    --gold:    #C9A84C;
+    --gold-lt: #E8C87A;
+    --cream:   #FDF6EC;
+    --muted:   #A67C52;
+    --terr:    #D4956A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--deep) 0%, var(--plum) 45%, #2D0A30 100%);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ───────────────────────────── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; }
+
+  /* ── INTRO ─────────────────────────────── */
+  .eyebrow {
+    font-family: 'Nunito', sans-serif;
+    font-size: 10px; letter-spacing: 5px; color: var(--gold);
+    border: 1px solid rgba(201,168,76,.35); padding: 5px 18px;
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-title {
+    font-size: clamp(72px, 15vw, 120px); font-weight: 700;
+    background: linear-gradient(180deg, var(--gold-lt) 0%, var(--gold) 60%, var(--muted) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: .9; letter-spacing: -2px; text-align: center;
+  }
+  .hero-sub {
+    font-size: clamp(28px, 5vw, 44px); font-weight: 300; letter-spacing: 7px;
+    color: var(--cream); margin-top: 6px; text-align: center;
+  }
+  .tagline {
+    font-family: 'Nunito', sans-serif; font-size: 13px; font-style: italic;
+    color: var(--muted); margin: 16px 0 40px; text-align: center;
+  }
+  .team-row { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px; }
+  .team-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .team-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .team-input {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(201,168,76,.3);
+    color: var(--cream); padding: 11px 18px; font-size: 13px; letter-spacing: 3px;
+    text-align: center; outline: none; font-family: 'Nunito', sans-serif;
+    width: 160px; text-transform: uppercase;
+    transition: border-color .2s;
+  }
+  .team-input:focus { border-color: var(--gold); }
+  .team-hint { font-family: 'Nunito', sans-serif; font-size: 9px; color: #555; letter-spacing: 2px; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 50%, var(--gold) 100%);
+    color: var(--deep); border: none; padding: 17px 52px;
+    font-size: 15px; font-weight: 800; letter-spacing: 4px; cursor: pointer;
+    font-family: 'Nunito', sans-serif; text-transform: uppercase;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 24px rgba(201,168,76,.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,.4); }
+
+  .rules-card {
+    margin-top: 36px; border: 1px solid rgba(201,168,76,.18); padding: 22px 30px;
+    background: rgba(255,255,255,.02); max-width: 340px; width: 100%;
+  }
+  .rules-title { font-family: 'Nunito', sans-serif; font-size: 9px; letter-spacing: 5px; color: var(--gold); margin-bottom: 14px; }
+  .rule { font-family: 'Nunito', sans-serif; font-size: 13px; color: var(--muted); padding: 5px 0; }
+
+  /* ── GAME ──────────────────────────────── */
+  #screen-game { display: none; flex-direction: column; min-height: 100vh; padding: 0; }
+  #screen-game.active { display: flex; align-items: stretch; justify-content: flex-start; padding: 0; }
+
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 22px; border-bottom: 1px solid rgba(201,168,76,.15);
+    flex-wrap: wrap; gap: 6px; flex-shrink: 0;
+  }
+  .top-brand { font-family: 'Nunito', sans-serif; font-size: 9px; letter-spacing: 5px; color: var(--gold); }
+  .top-meta  { font-family: 'Nunito', sans-serif; font-size: 9px; letter-spacing: 3px; color: var(--muted); }
+
+  .score-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; background: rgba(0,0,0,.35); flex-shrink: 0;
+  }
+  .score-team { display: flex; flex-direction: column; }
+  .score-team.right { align-items: flex-end; }
+  .score-name { font-family: 'Nunito', sans-serif; font-size: 9px; letter-spacing: 3px; color: #666; margin-bottom: 2px; }
+  .score-pts  { font-size: 44px; font-weight: 700; line-height: 1; }
+  .score-vs   { font-family: 'Nunito', sans-serif; font-size: 11px; letter-spacing: 3px; color: #2a2a2a; }
+
+  .game-body {
+    display: flex; gap: 20px; padding: 20px; flex: 1;
+    flex-wrap: wrap; align-items: flex-start;
+  }
+
+  /* Wheel */
+  .wheel-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .wheel-wrap { position: relative; display: inline-block; }
+  .wheel-pointer {
+    position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+    color: var(--gold); font-size: 20px; z-index: 10;
+    filter: drop-shadow(0 0 8px rgba(201,168,76,.9));
+  }
+  #wheel-canvas { display: block; border-radius: 50%; cursor: pointer; }
+  .spin-btn {
+    background: transparent; border: 2px solid var(--gold); color: var(--gold);
+    padding: 11px 28px; cursor: pointer; font-family: 'Nunito', sans-serif;
+    letter-spacing: 3px; font-size: 13px; font-weight: 700; text-transform: uppercase;
+    transition: all .2s;
+  }
+  .spin-btn:hover:not(:disabled) { background: rgba(201,168,76,.1); }
+  .spin-btn:disabled { opacity: .4; cursor: default; }
+  .spinning-msg {
+    font-family: 'Nunito', sans-serif; color: var(--gold); font-style: italic;
+    font-size: 12px; letter-spacing: 3px;
+    animation: pulse .8s ease-in-out infinite;
+  }
+
+  /* Question */
+  .q-col { flex: 1; min-width: 280px; max-width: 560px; }
+  .q-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 300px; border: 1px dashed rgba(201,168,76,.15); gap: 14px; text-align: center;
+  }
+  .q-empty-icon { font-size: 46px; }
+  .q-empty-txt { font-family: 'Nunito', sans-serif; font-size: 13px; color: var(--gold); font-style: italic; }
+
+  .q-card {
+    border: 1px solid rgba(201,168,76,.25); padding: 26px;
+    background: rgba(255,255,255,.025); display: flex; flex-direction: column; gap: 18px;
+    animation: slideIn .35s ease;
+  }
+  .q-cat { font-family: 'Nunito', sans-serif; font-size: 10px; letter-spacing: 4px; font-weight: 800; text-transform: uppercase; }
+  .q-pts { color: var(--gold-lt); }
+  .q-text { font-size: clamp(19px, 2.8vw, 26px); font-weight: 600; line-height: 1.35; }
+
+  /* Timer */
+  .timer-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .timer-dial {
+    width: 58px; height: 58px; border-radius: 50%; border: 3px solid;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 700; flex-shrink: 0; transition: color .5s, border-color .5s;
+  }
+  .timer-dial.safe   { color: var(--gold);   border-color: var(--gold); }
+  .timer-dial.urgent { color: #ff4444; border-color: #ff4444; animation: pulse .5s infinite; }
+  .timer-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tiny-btn {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+    color: var(--muted); padding: 7px 13px; cursor: pointer;
+    font-size: 11px; font-family: 'Nunito', sans-serif; transition: background .15s;
+  }
+  .tiny-btn:hover { background: rgba(255,255,255,.08); }
+
+  /* Hint / Reveal / Answer */
+  .hint-btn {
+    background: transparent; border: 1px solid rgba(201,168,76,.28); color: var(--gold);
+    padding: 10px 18px; cursor: pointer; font-family: 'Nunito', sans-serif;
+    letter-spacing: 2px; font-size: 12px; align-self: flex-start; transition: all .2s;
+  }
+  .hint-btn:hover { background: rgba(201,168,76,.08); }
+  .hint-box {
+    background: rgba(201,168,76,.07); border: 1px solid rgba(201,168,76,.2);
+    padding: 13px 17px; color: var(--gold-lt); font-style: italic; font-size: 14px;
+    animation: slideIn .3s ease;
+  }
+  .reveal-btn {
+    background: linear-gradient(135deg, var(--purple), var(--berry));
+    border: none; color: var(--cream); padding: 15px 28px;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    font-size: 14px; letter-spacing: 3px; font-weight: 800; text-transform: uppercase;
+    transition: transform .15s; box-shadow: 0 4px 20px rgba(139,26,74,.35);
+  }
+  .reveal-btn:hover { transform: translateY(-2px); }
+
+  .answer-panel {
+    border: 2px solid rgba(201,168,76,.5); padding: 22px;
+    background: linear-gradient(135deg, rgba(74,25,66,.35), rgba(139,26,74,.18));
+    display: flex; flex-direction: column; gap: 14px;
+    animation: slideIn .3s ease;
+  }
+  .answer-tag { font-family: 'Nunito', sans-serif; font-size: 9px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; }
+  .answer-text { font-size: clamp(17px, 2.2vw, 23px); font-weight: 600; color: var(--gold-lt); line-height: 1.4; }
+  .award-prompt { font-family: 'Nunito', sans-serif; font-size: 10px; letter-spacing: 3px; color: var(--muted); margin-bottom: 10px; }
+  .award-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .award-btn {
+    border: none; padding: 12px 22px; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 12px; letter-spacing: 2px;
+    font-weight: 800; text-transform: uppercase; transition: transform .15s;
+  }
+  .award-btn:hover { transform: translateY(-2px); }
+  .award-a { background: var(--gold);   color: var(--deep); }
+  .award-b { background: var(--berry);  color: var(--cream); }
+  .no-pt-btn {
+    background: transparent; border: 1px solid #333; color: #555;
+    padding: 12px 16px; cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 11px;
+  }
+
+  /* Footer */
+  .game-footer {
+    display: flex; justify-content: center; padding: 14px;
+    border-top: 1px solid rgba(255,255,255,.04); flex-shrink: 0;
+  }
+  .end-btn {
+    background: transparent; border: 1px solid rgba(201,168,76,.3); color: var(--gold);
+    padding: 10px 36px; cursor: pointer; font-family: 'Nunito', sans-serif;
+    letter-spacing: 3px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+    transition: all .2s;
+  }
+  .end-btn:hover { background: rgba(201,168,76,.06); }
+
+  /* ── WINNER ────────────────────────────── */
+  .winner-crown { font-size: 80px; margin-bottom: 10px; }
+  .winner-title {
+    font-size: clamp(56px, 12vw, 96px); font-weight: 700; line-height: .9;
+    background: linear-gradient(180deg, var(--gold-lt), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .winner-name {
+    font-size: clamp(24px, 5vw, 44px); font-weight: 300; letter-spacing: 6px;
+    color: var(--cream); margin: 10px 0 36px; text-align: center;
+  }
+  .final-scores { display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px; }
+  .final-team { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .final-team-name { font-family: 'Nunito', sans-serif; font-size: 11px; letter-spacing: 4px; }
+  .final-pts { font-size: 60px; font-weight: 700; color: var(--cream); line-height: 1; }
+  .final-label { font-family: 'Nunito', sans-serif; font-size: 10px; color: #555; letter-spacing: 2px; }
+  .winner-tagline { font-family: 'Nunito', sans-serif; font-style: italic; color: var(--gold); font-size: 14px; margin-bottom: 32px; text-align: center; }
+
+  /* ── CONFETTI ──────────────────────────── */
+  .confetti-piece {
+    position: fixed; top: -30px; pointer-events: none; z-index: 9999;
+    font-size: 18px;
+    animation: fallDown 2.2s ease-in forwards;
+  }
+
+  /* ── ANIMATIONS ────────────────────────── */
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+  @keyframes slideIn { from{transform:translateY(16px);opacity:0} to{transform:translateY(0);opacity:1} }
+  @keyframes fallDown { to{transform:translateY(110vh) rotate(600deg);opacity:0} }
+  @keyframes shimmer {
+    0%{background-position:200% center}
+    100%{background-position:-200% center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ INTRO SCREEN ═══════════════ -->
+<div id="screen-intro" class="screen active">
+  <p class="eyebrow">✦ Laura Geller Beauty ✦</p>
+  <h1 class="hero-title">GLOW UP</h1>
+  <h2 class="hero-sub">OR BLOW UP</h2>
+  <p class="tagline">The Ultimate Beauty Creator Showdown ✨</p>
+
+  <div class="team-row">
+    <div class="team-col">
+      <div class="team-dot" style="background:var(--gold)"></div>
+      <input class="team-input" id="name-a" value="TEAM GLAM" maxlength="14"/>
+      <span class="team-hint">EDIT NAME</span>
+    </div>
+    <div style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--purple);align-self:center">VS</div>
+    <div class="team-col">
+      <div class="team-dot" style="background:var(--berry)"></div>
+      <input class="team-input" id="name-b" value="TEAM GOLD" maxlength="14"/>
+      <span class="team-hint">EDIT NAME</span>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="startGame()">START THE SHOW ✨</button>
+
+  <div class="rules-card">
+    <p class="rules-title">How to Play</p>
+    <p class="rule">🎡 &nbsp;Spin the wheel to get a category</p>
+    <p class="rule">🎤 &nbsp;Host reads the question aloud</p>
+    <p class="rule">⏱️ &nbsp;Teams race to answer (30 sec)</p>
+    <p class="rule">💡 &nbsp;Tap hint if you need a nudge</p>
+    <p class="rule">🏆 &nbsp;Award points to the right team</p>
+  </div>
+</div>
+
+<!-- ═══════════════ GAME SCREEN ════════════════ -->
+<div id="screen-game" class="screen">
+  <div class="top-bar">
+    <span class="top-brand">✦ GLOW UP OR BLOW UP ✦</span>
+    <span class="top-meta" id="q-counter">8 questions remaining</span>
+  </div>
+
+  <div class="score-bar">
+    <div class="score-team">
+      <span class="score-name" id="disp-name-a">TEAM GLAM</span>
+      <span class="score-pts" id="disp-score-a" style="color:var(--gold)">0</span>
+    </div>
+    <span class="score-vs">VS</span>
+    <div class="score-team right">
+      <span class="score-name" id="disp-name-b">TEAM GOLD</span>
+      <span class="score-pts" id="disp-score-b" style="color:var(--berry)">0</span>
+    </div>
+  </div>
+
+  <div class="game-body">
+    <!-- Wheel -->
+    <div class="wheel-col">
+      <div class="wheel-wrap">
+        <div class="wheel-pointer">▼</div>
+        <canvas id="wheel-canvas" width="230" height="230" onclick="spinWheel()"></canvas>
+      </div>
+      <div id="spin-controls">
+        <button class="spin-btn" id="spin-btn" onclick="spinWheel()">🎡 SPIN</button>
+      </div>
+      <div id="spin-msg" style="display:none" class="spinning-msg">Spinning…</div>
+    </div>
+
+    <!-- Question Area -->
+    <div class="q-col" id="q-area">
+      <div class="q-empty" id="q-empty">
+        <div class="q-empty-icon">🎡</div>
+        <p class="q-empty-txt">Spin the wheel to reveal your question!</p>
+      </div>
+      <div class="q-card" id="q-card" style="display:none">
+        <div class="q-cat" id="q-cat-label"></div>
+        <div class="q-text" id="q-text"></div>
+
+        <div class="timer-row">
+          <div class="timer-dial safe" id="timer-dial">30</div>
+          <div class="timer-btns">
+            <button class="tiny-btn" onclick="startTimer()">▶ Start</button>
+            <button class="tiny-btn" onclick="pauseTimer()">⏸ Pause</button>
+            <button class="tiny-btn" onclick="resetTimer()">↺ Reset</button>
+          </div>
+        </div>
+
+        <button class="hint-btn" id="hint-btn" onclick="showHint()">💡 Reveal Hint</button>
+        <div class="hint-box" id="hint-box" style="display:none"></div>
+
+        <button class="reveal-btn" id="reveal-btn" onclick="revealAnswer()">🔓 REVEAL ANSWER</button>
+
+        <div class="answer-panel" id="answer-panel" style="display:none">
+          <div class="answer-tag">✓ Answer</div>
+          <div class="answer-text" id="answer-text"></div>
+          <div>
+            <p class="award-prompt" id="award-prompt">Award points to:</p>
+            <div class="award-row">
+              <button class="award-btn award-a" id="award-a-btn" onclick="award('a')"></button>
+              <button class="award-btn award-b" id="award-b-btn" onclick="award('b')"></button>
+              <button class="no-pt-btn" onclick="skipQ()">No Point / Skip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-footer">
+    <button class="end-btn" onclick="showWinner()">🏆 End Game &amp; See Winner</button>
+  </div>
+</div>
+
+<!-- ═══════════════ WINNER SCREEN ══════════════ -->
+<div id="screen-winner" class="screen">
+  <div class="winner-crown">👑</div>
+  <h1 class="winner-title">WINNER</h1>
+  <h2 class="winner-name" id="winner-name">TEAM GLAM</h2>
+  <div class="final-scores">
+    <div class="final-team">
+      <span class="final-team-name" id="final-name-a" style="color:var(--gold)">TEAM GLAM</span>
+      <span class="final-pts" id="final-score-a">0</span>
+      <span class="final-label">POINTS</span>
+    </div>
+    <div class="final-team">
+      <span class="final-team-name" id="final-name-b" style="color:var(--berry)">TEAM GOLD</span>
+      <span class="final-pts" id="final-score-b">0</span>
+      <span class="final-label">POINTS</span>
+    </div>
+  </div>
+  <p class="winner-tagline">Thanks for glowing up with Laura Geller! ✨</p>
+  <button class="btn-primary" onclick="resetGame()">PLAY AGAIN</button>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+//  DATA
+// ──────────────────────────────────────────────
+const QUESTIONS = [
+  { id:1, cat:"HERO PRODUCTS", emoji:"✨", color:"#C9A84C", q:"Name all 3 Spring Glow Up Hero Products", a:"Best of the Best Cream Starter Kit, Baked Icons Starter Kit & Best of the Best Baked Starter Kit", hint:"Think cream palette, baked icons, and baked basics…", pts:300 },
+  { id:2, cat:"BRAND STORY",   emoji:"👑", color:"#8B1A4A", q:"How many years has Laura Geller spent honing her craft?", a:"29 years", hint:"Almost three decades!", pts:100 },
+  { id:3, cat:"TRUE OR FALSE", emoji:"🎯", color:"#D4956A", q:"TRUE OR FALSE: Laura Geller products are baked in France", a:"FALSE — They're baked in Italy! 🇮🇹", hint:"Think pizza, pasta, and… baked makeup?", pts:200 },
+  { id:4, cat:"CONTEST INTEL", emoji:"🏆", color:"#6D2E46", q:"What commission rate do creators get when they sign up?", a:"25% Commission", hint:"It's a very generous percentage…", pts:100 },
+  { id:5, cat:"CONTEST INTEL", emoji:"🏆", color:"#6D2E46", q:"When does the Spring Glow Up GMV Contest start?", a:"March 17, 2026", hint:"Around St. Patrick's Day!", pts:200 },
+  { id:6, cat:"LIGHTNING",     emoji:"⚡", color:"#E8C87A", q:"What year did Laura Geller commit to featuring only 40+ models?", a:"2021", hint:"Post-pandemic pivot…", pts:300 },
+  { id:7, cat:"HERO PRODUCTS", emoji:"✨", color:"#C9A84C", q:"The Baked Icons Starter Kit is unique because it includes how many foundations?", a:"TWO foundations in one palette!", hint:"Double the coverage, double the love!", pts:200 },
+  { id:8, cat:"TRUE OR FALSE", emoji:"🎯", color:"#D4956A", q:"TRUE OR FALSE: Laura Geller has been selling makeup on QVC", a:"TRUE ✓ — She's sold to millions!", hint:"She's been on national TV!", pts:100 },
+];
+
+const SEGMENTS = [
+  { name:"HERO\nPRODUCTS", color:"#4A1942", alt:"#3A1232" },
+  { name:"BRAND\nSTORY",   color:"#8B1A4A", alt:"#7A0A39" },
+  { name:"TRUE OR\nFALSE", color:"#C9A84C", alt:"#B89740" },
+  { name:"CONTEST\nINTEL", color:"#6D2E46", alt:"#5C1D35" },
+  { name:"LIGHTNING\n⚡",   color:"#D4956A", alt:"#C38459" },
+  { name:"HERO\nPRODUCTS", color:"#4A1942", alt:"#3A1232" },
+  { name:"BRAND\nSTORY",   color:"#8B1A4A", alt:"#7A0A39" },
+  { name:"CONTEST\nINTEL", color:"#6D2E46", alt:"#5C1D35" },
+];
+
+// ──────────────────────────────────────────────
+//  STATE
+// ──────────────────────────────────────────────
+let scores   = { a: 0, b: 0 };
+let usedIds  = [];
+let curQ     = null;
+let spinDeg  = 0;
+let spinning = false;
+let timerVal = 30;
+let timerOn  = false;
+let timerID  = null;
+
+// ──────────────────────────────────────────────
+//  SCREEN HELPERS
+// ──────────────────────────────────────────────
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  if (id === 'screen-game') el.style.display = 'flex';
+}
+
+function startGame() {
+  const na = document.getElementById('name-a').value.trim().toUpperCase() || 'TEAM GLAM';
+  const nb = document.getElementById('name-b').value.trim().toUpperCase() || 'TEAM GOLD';
+  document.getElementById('disp-name-a').textContent  = na;
+  document.getElementById('disp-name-b').textContent  = nb;
+  document.getElementById('award-a-btn').textContent  = na;
+  document.getElementById('award-b-btn').textContent  = nb;
+  document.getElementById('final-name-a').textContent = na;
+  document.getElementById('final-name-b').textContent = na; // corrected below
+  document.getElementById('final-name-b').textContent = nb;
+  updateCounter();
+  show('screen-game');
+  drawWheel();
+}
+
+function updateCounter() {
+  const rem = QUESTIONS.length - usedIds.length;
+  document.getElementById('q-counter').textContent = rem > 0 ? `${rem} question${rem!==1?'s':''} remaining` : 'All questions played!';
+}
+
+// ──────────────────────────────────────────────
+//  WHEEL
+// ──────────────────────────────────────────────
+function drawWheel() {
+  const canvas = document.getElementById('wheel-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2, r = cx - 5;
+  const n = SEGMENTS.length;
+  const seg = (2 * Math.PI) / n;
+  const rot = (spinDeg * Math.PI) / 180;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Glow ring
+  const glow = ctx.createRadialGradient(cx,cy,r-10,cx,cy,r+12);
+  glow.addColorStop(0,'rgba(201,168,76,0)');
+  glow.addColorStop(1,'rgba(201,168,76,0.25)');
+  ctx.beginPath(); ctx.arc(cx,cy,r+12,0,2*Math.PI);
+  ctx.fillStyle = glow; ctx.fill();
+
+  SEGMENTS.forEach((seg_data, i) => {
+    const start = rot + i * seg;
+    const end   = start + seg;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = i % 2 === 0 ? seg_data.color : seg_data.alt;
+    ctx.fill();
+    ctx.strokeStyle = '#0F0614';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Labels
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + seg/2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#FDF6EC';
+    ctx.font = 'bold 10px Georgia';
+    ctx.shadowColor = 'rgba(0,0,0,0.7)';
+    ctx.shadowBlur = 4;
+    const lines = seg_data.name.split('\n');
+    lines.forEach((line, li) => {
+      ctx.fillText(line, r - 10, li * 13 - (lines.length - 1) * 6.5);
+    });
+    ctx.restore();
+  });
+
+  // Gold border
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+  ctx.strokeStyle = '#C9A84C'; ctx.lineWidth = 3.5; ctx.stroke();
+
+  // Center hub
+  const hub = ctx.createRadialGradient(cx,cy,0,cx,cy,28);
+  hub.addColorStop(0,'#3a1042'); hub.addColorStop(1,'#1A0A1E');
+  ctx.beginPath(); ctx.arc(cx,cy,28,0,2*Math.PI);
+  ctx.fillStyle = hub; ctx.fill();
+  ctx.strokeStyle = '#C9A84C'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#C9A84C';
+  ctx.font = 'bold 11px Georgia';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowBlur = 0;
+  ctx.fillText('SPIN', cx, cy);
+}
+
+let animID = null, spinFrom = 0, spinTo = 0, spinStart = null;
+const SPIN_DUR = 3600;
+
+function spinWheel() {
+  if (spinning || QUESTIONS.length === usedIds.length) return;
+  spinning = true;
+  document.getElementById('spin-btn').style.display = 'none';
+  document.getElementById('spin-msg').style.display = 'block';
+  hideQ();
+
+  spinFrom  = spinDeg;
+  spinTo    = spinDeg + 1440 + Math.random() * 1440;
+  spinStart = null;
+  cancelAnimationFrame(animID);
+  animID = requestAnimationFrame(animateSpin);
+}
+
+function easeOut(t) { return 1 - Math.pow(1-t, 3); }
+
+function animateSpin(ts) {
+  if (!spinStart) spinStart = ts;
+  const p = Math.min((ts - spinStart) / SPIN_DUR, 1);
+  spinDeg = spinFrom + (spinTo - spinFrom) * easeOut(p);
+  drawWheel();
+  if (p < 1) { animID = requestAnimationFrame(animateSpin); return; }
+
+  // Landed
+  spinDeg = spinTo;
+  drawWheel();
+  spinning = false;
+  document.getElementById('spin-msg').style.display = 'none';
+
+  // Which segment?
+  const finalNorm = ((spinDeg % 360) + 360) % 360;
+  const segDeg    = 360 / SEGMENTS.length;
+  const idx       = Math.floor(((360 - finalNorm + segDeg/2) % 360) / segDeg) % SEGMENTS.length;
+  const landed    = SEGMENTS[idx];
+
+  // Cat map
+  const catMap = {
+    'HERO\nPRODUCTS':'HERO PRODUCTS',
+    'BRAND\nSTORY':'BRAND STORY',
+    'TRUE OR\nFALSE':'TRUE OR FALSE',
+    'CONTEST\nINTEL':'CONTEST INTEL',
+    'LIGHTNING\n⚡':'LIGHTNING',
+  };
+  const cat = catMap[landed.name] || 'HERO PRODUCTS';
+  const avail = QUESTIONS.filter(q => !usedIds.includes(q.id));
+  const match = avail.filter(q => q.cat === cat);
+  const pool  = match.length ? match : avail;
+  if (!pool.length) { document.getElementById('spin-btn').style.display = 'block'; return; }
+
+  const picked = pool[Math.floor(Math.random() * pool.length)];
+  usedIds.push(picked.id);
+  curQ = picked;
+  updateCounter();
+  showQuestion();
+}
+
+// ──────────────────────────────────────────────
+//  QUESTION DISPLAY
+// ──────────────────────────────────────────────
+function hideQ() {
+  document.getElementById('q-empty').style.display  = 'flex';
+  document.getElementById('q-card').style.display   = 'none';
+}
+
+function showQuestion() {
+  document.getElementById('q-empty').style.display = 'none';
+  document.getElementById('q-card').style.display  = 'flex';
+
+  document.getElementById('q-cat-label').innerHTML =
+    `${curQ.emoji} <span style="color:${curQ.color}">${curQ.cat}</span> &nbsp;—&nbsp; <span class="q-pts">${curQ.pts} PTS</span>`;
+  document.getElementById('q-text').textContent     = curQ.q;
+  document.getElementById('hint-box').style.display = 'none';
+  document.getElementById('hint-btn').style.display = 'block';
+  document.getElementById('hint-btn').textContent   = '💡 Reveal Hint';
+  document.getElementById('reveal-btn').style.display = 'block';
+  document.getElementById('answer-panel').style.display = 'none';
+
+  const na = document.getElementById('disp-name-a').textContent;
+  const nb = document.getElementById('disp-name-b').textContent;
+  document.getElementById('award-a-btn').textContent = na;
+  document.getElementById('award-b-btn').textContent = nb;
+  document.getElementById('award-prompt').textContent = `Award ${curQ.pts} pts to:`;
+
+  resetTimer();
+}
+
+// ──────────────────────────────────────────────
+//  TIMER
+// ──────────────────────────────────────────────
+function updateTimerDial() {
+  const dial = document.getElementById('timer-dial');
+  dial.textContent = timerVal;
+  dial.className   = 'timer-dial ' + (timerVal > 10 ? 'safe' : 'urgent');
+}
+
+function startTimer() {
+  if (timerOn) return;
+  timerOn = true;
+  timerID = setInterval(() => {
+    if (timerVal <= 0) { clearInterval(timerID); timerOn = false; return; }
+    timerVal--;
+    updateTimerDial();
+  }, 1000);
+}
+function pauseTimer() { clearInterval(timerID); timerOn = false; }
+function resetTimer()  { pauseTimer(); timerVal = 30; updateTimerDial(); }
+
+// ──────────────────────────────────────────────
+//  HINT / REVEAL / AWARD
+// ──────────────────────────────────────────────
+function showHint() {
+  const box = document.getElementById('hint-box');
+  box.textContent   = curQ.hint;
+  box.style.display = 'block';
+  document.getElementById('hint-btn').style.display = 'none';
+}
+
+function revealAnswer() {
+  pauseTimer();
+  document.getElementById('answer-text').textContent        = curQ.a;
+  document.getElementById('answer-panel').style.display     = 'flex';
+  document.getElementById('reveal-btn').style.display       = 'none';
+  document.getElementById('hint-btn').style.display         = 'none';
+  document.getElementById('hint-box').style.display         = 'none';
+}
+
+function award(team) {
+  scores[team] += curQ.pts;
+  document.getElementById(`disp-score-${team}`).textContent = scores[team];
+  spawnConfetti();
+  nextRound();
+}
+function skipQ() { nextRound(); }
+
+function nextRound() {
+  curQ = null;
+  hideQ();
+  const rem = QUESTIONS.length - usedIds.length;
+  if (rem > 0) {
+    document.getElementById('spin-btn').style.display = 'block';
+  } else {
+    document.getElementById('spin-btn').disabled     = true;
+    document.getElementById('spin-btn').style.display = 'block';
+    document.getElementById('spin-btn').textContent  = '🏁 ALL DONE';
+  }
+}
+
+// ──────────────────────────────────────────────
+//  CONFETTI
+// ──────────────────────────────────────────────
+const EMOJIS = ['✨','💛','💜','⭐','🌟','👑','💅'];
+function spawnConfetti() {
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    el.style.left  = `${Math.random() * 100}%`;
+    el.style.fontSize = `${12 + Math.random() * 14}px`;
+    el.style.animationDuration  = `${1.4 + Math.random() * 0.8}s`;
+    el.style.animationDelay     = `${Math.random() * 0.4}s`;
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+}
+
+// ──────────────────────────────────────────────
+//  WINNER
+// ──────────────────────────────────────────────
+function showWinner() {
+  const na = document.getElementById('disp-name-a').textContent;
+  const nb = document.getElementById('disp-name-b').textContent;
+  const winner = scores.a > scores.b ? na : scores.b > scores.a ? nb : "IT'S A TIE!";
+  document.getElementById('winner-name').textContent   = winner;
+  document.getElementById('final-score-a').textContent = scores.a;
+  document.getElementById('final-score-b').textContent = scores.b;
+  document.getElementById('final-name-a').textContent  = na;
+  document.getElementById('final-name-b').textContent  = nb;
+  spawnConfetti(); spawnConfetti();
+  show('screen-winner');
+}
+
+function resetGame() {
+  scores  = { a:0, b:0 };
+  usedIds = []; curQ = null; spinning = false;
+  timerVal = 30; timerOn = false; clearInterval(timerID);
+  spinDeg = 0;
+  document.getElementById('disp-score-a').textContent = 0;
+  document.getElementById('disp-score-b').textContent = 0;
+  show('screen-intro');
+}
+</script>
+</body>
+</html>
